@@ -1,0 +1,43 @@
+---
+interface Props {
+  onHome?: boolean;
+}
+const { onHome = false } = Astro.props;
+const base = onHome ? "" : "/";
+---
+
+<header class:list={["top", { "on-home": onHome, recede: onHome }]}>
+  <a class="home" href="/">Huabing Li</a>
+  <nav class="contents meta" aria-label="Sections">
+    <a href={`${base}#cv`}>CV</a>
+    <a href={`${base}#research`}>Research</a>
+    <a href={`${base}#talks`}>Talks</a>
+  </nav>
+</header>
+
+<style>
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.6em;
+    padding: max(24px, 3 * var(--u)) var(--inset) 0;
+  }
+  .home { font-size: calc(2.4 * var(--u)); font-style: italic; text-decoration-line: none; }
+  .home:hover, .home:focus-visible { text-decoration-line: underline; }
+
+  .on-home {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
+  .on-home .home { visibility: hidden; }
+
+  @media (max-aspect-ratio: 5/4), (max-width: 760px) {
+    .top { padding: 24px var(--gutter) 0; }
+    .home { font-size: clamp(21px, 22vw - 49px, 26px); }
+    .on-home { position: static; order: -1; padding-inline: 0; }
+  }
+</style>

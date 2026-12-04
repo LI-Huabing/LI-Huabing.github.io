@@ -1,3 +1,7 @@
+---
+import Top from "./Top.astro";
+---
+
 <section class="hero page">
   <img
     class="portrait recede"
@@ -9,11 +13,7 @@
     fetchpriority="high"
     alt="Pencil portrait of Huabing Li with a blue watercolour wash"
   />
-  <nav class="contents meta recede" aria-label="Sections">
-    <a href="#cv">CV</a>
-    <a href="#research">Research</a>
-    <a href="#talks">Talks</a>
-  </nav>
+  <Top onHome />
   <div class="text recede">
     <h1>Huabing Li</h1>
     <p class="role meta">
@@ -84,13 +84,6 @@
 
   .links { margin-top: calc(4 * var(--u)); }
 
-  .contents {
-    position: absolute;
-    z-index: 2;
-    top: max(24px, 3 * var(--u));
-    right: var(--inset);
-  }
-
   @media (max-aspect-ratio: 5/4), (max-width: 760px) {
     .hero {
       --say: 1.375rem;
@@ -99,7 +92,6 @@
       flex-direction: column;
       padding: 0 var(--gutter) 72px;
     }
-    .contents { position: static; order: -1; align-self: flex-end; padding-top: 24px; }
     .portrait {
       position: relative;
       right: auto;

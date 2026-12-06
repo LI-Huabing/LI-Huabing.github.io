@@ -16,7 +16,7 @@ const figure = figureOf(paper);
 
 <li class="paper">
   <div class="text">
-    <p class="title"><a href={pageOf(paper)}>{paper.data.title}</a></p>
+    <h4 class="title"><a href={pageOf(paper)}>{paper.data.title}</a></h4>
     <Honours paper={paper} />
     {
       paper.body?.trim() && (
@@ -53,11 +53,11 @@ const figure = figureOf(paper);
 
   .fig { padding-top: calc(0.3 * var(--row)); }
 
-  @media (max-aspect-ratio: 5/4), (max-width: 760px) {
+  @media (aspect-ratio <= 5/4), (width <= 760px) {
     .paper { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: 32px; }
     .paper + .paper { margin-top: 48px; }
   }
-  @media (max-width: 600px) {
+  @media (width <= 600px) {
     .paper { grid-template-columns: minmax(0, 1fr); }
     .fig { order: -1; padding-top: 0; margin-bottom: 18px; }
   }

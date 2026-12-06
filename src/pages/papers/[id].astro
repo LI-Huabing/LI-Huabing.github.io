@@ -114,7 +114,7 @@ const figure = figureOf(paper);
     overflow-wrap: anywhere;
   }
 
-  @media (max-aspect-ratio: 5/4), (max-width: 760px) {
+  @media (aspect-ratio <= 5/4), (width <= 760px) {
     .sub { margin-top: 12px; font-size: clamp(20px, 5.4vw, 24px); }
     .honours { margin-top: 16px; }
     .side { margin-top: 56px; }

@@ -167,7 +167,7 @@ const leaders = [
     font-size: clamp(11.5px, 100cqi / 56.6, var(--small));
   }
 
-  @media (max-aspect-ratio: 5/4), (max-width: 760px) {
+  @media (aspect-ratio <= 5/4), (width <= 760px) {
     .chart { --unit: calc(30.5em / 1390); }
   }
   .plate { position: relative; height: calc(var(--h) + 10 * var(--unit) + 1.4em); }

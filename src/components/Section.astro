@@ -19,7 +19,7 @@ const { id, title } = Astro.props;
   }
   .body { margin-top: calc(4 * var(--u)); }
 
-  @media (max-aspect-ratio: 5/4), (max-width: 760px) {
+  @media (aspect-ratio <= 5/4), (width <= 760px) {
     section { min-height: 0; padding: 56px var(--gutter) 48px; }
     .body { margin-top: 32px; }
   }

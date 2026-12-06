@@ -44,7 +44,7 @@ const groups = [
     h3 { position: sticky; top: calc(4 * var(--u)); margin: 0; scroll-margin-top: calc(4 * var(--u)); }
   }
 
-  @media (max-aspect-ratio: 5/4), (max-width: 760px) {
+  @media (aspect-ratio <= 5/4), (width <= 760px) {
     .group + .group { margin-top: 56px; }
   }
 </style>

@@ -1,7 +1,4 @@
 ---
-import "@fontsource/eb-garamond/latin-400.css";
-import "@fontsource/eb-garamond/latin-400-italic.css";
-import "@fontsource/source-sans-3/latin-400.css";
 import "../styles/global.css";
 import Filters from "../components/Filters.astro";
 import serif from "@fontsource/eb-garamond/files/eb-garamond-latin-400-normal.woff2?url";
@@ -11,8 +8,9 @@ import sans from "@fontsource/source-sans-3/files/source-sans-3-latin-400-normal
 interface Props {
   title: string;
   description: string;
+  path?: string | null;
 }
-const { title, description } = Astro.props;
+const { title, description, path = Astro.url.pathname } = Astro.props;
 ---
 
 <!doctype html>
@@ -26,6 +24,7 @@ const { title, description } = Astro.props;
     <meta property="og:site_name" content="Huabing Li" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    {path && <meta property="og:url" content={new URL(path, Astro.site)} />}
     <meta property="og:image" content={new URL("/og.jpg", Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
     {[serif, serifItalic, sans].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}

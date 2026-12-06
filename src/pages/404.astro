@@ -2,7 +2,7 @@
 import SubPage from "../layouts/SubPage.astro";
 ---
 
-<SubPage title="Page not found" description="There is nothing at this address.">
+<SubPage title="Page not found" description="There is nothing at this address." path={null}>
   <main>
     <h1 class="headline">Page not found</h1>
 
@@ -69,7 +69,7 @@ import SubPage from "../layouts/SubPage.astro";
   .name { color: var(--ink); }
   em { font-family: var(--serif); font-size: 1.15em; letter-spacing: 0; }
 
-  @media (max-aspect-ratio: 5/4), (max-width: 760px) {
+  @media (aspect-ratio <= 5/4), (width <= 760px) {
     .specimen { width: min(100%, 400px); margin-top: 56px; padding-top: 0; }
   }
 </style>

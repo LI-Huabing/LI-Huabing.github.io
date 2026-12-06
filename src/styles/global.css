@@ -1,3 +1,25 @@
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("@fontsource/eb-garamond/files/eb-garamond-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("@fontsource/eb-garamond/files/eb-garamond-latin-400-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("@fontsource/source-sans-3/files/source-sans-3-latin-400-normal.woff2") format("woff2");
+}
+
 :root {
   --paper: #f0efeb;
   --ink: #14202e;
@@ -16,22 +38,15 @@
   --aside: calc(15 * var(--u));
 
   --row: max(1.45 * var(--u), 1.125rem);
+  --lead: max(1.7 * var(--u), 1.0625rem);
 
   --small: max(1.05 * var(--u), 0.875rem);
 }
 
-@media (max-aspect-ratio: 5/4), (max-width: 760px) {
-  :root { --row: 1.125rem; --small: 0.9375rem; }
-}
-@media (max-width: 600px) {
-  :root { --gutter: 20px; }
-}
-
 * { margin: 0; box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
 body {
@@ -53,10 +68,10 @@ body::before {
 }
 
 ::selection { background: rgb(60 72 88 / 0.2); color: var(--ink); }
+.wordmark::selection { background: transparent; color: currentColor; }
 
 a {
   color: inherit;
-  text-decoration-line: underline;
   text-decoration-thickness: max(1px, 0.06em);
   text-underline-offset: 0.22em;
   text-decoration-color: rgb(42 89 141 / 0.4);
@@ -82,7 +97,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   to { translate: 0 6svh; opacity: 0; }
 }
 
-h1, h2, h3 { font-weight: 400; }
+h1, h2, h3, h4 { font-weight: 400; }
 
 .subheading {
   margin-bottom: calc(2 * var(--u));
@@ -114,14 +129,7 @@ h1, h2, h3 { font-weight: 400; }
   margin-top: calc(6 * var(--u));
 }
 
-.lead { font-size: max(1.7 * var(--u), 1.0625rem); line-height: 1.45; text-wrap: pretty; }
-
-@media (max-aspect-ratio: 5/4), (max-width: 760px) {
-  .heading { font-size: 34px; }
-  .headline { font-size: clamp(22px, (100vw - 2 * var(--gutter)) * 0.082, 40px); line-height: 1.05; }
-  .split { display: block; margin-top: 32px; }
-  .lead { font-size: 1.25rem; }
-}
+.lead { font-size: var(--lead); line-height: 1.45; text-wrap: pretty; }
 
 .visually-hidden {
   position: absolute;
@@ -138,6 +146,8 @@ h1, h2, h3 { font-weight: 400; }
   letter-spacing: 0.01em;
 }
 
+.wordmark { font-style: italic; white-space: nowrap; }
+
 .contents { display: flex; gap: 1.6em; }
 .contents a { text-decoration-line: none; }
 .contents a:hover, .contents a:focus-visible { text-decoration-line: underline; }
@@ -148,6 +158,17 @@ h1, h2, h3 { font-weight: 400; }
   gap: 0.4em 1.5em;
   list-style: none;
   padding: 0;
+}
+
+@media (aspect-ratio <= 5/4), (width <= 760px) {
+  :root { --row: 1.125rem; --small: 0.9375rem; --lead: 1.25rem; }
+
+  .heading { font-size: 34px; }
+  .headline { font-size: clamp(22px, (100vw - 2 * var(--gutter)) * 0.082, 40px); line-height: 1.05; }
+  .split { display: block; margin-top: 32px; }
+}
+@media (width <= 600px) {
+  :root { --gutter: 20px; }
 }
 
 @media (forced-colors: active) {

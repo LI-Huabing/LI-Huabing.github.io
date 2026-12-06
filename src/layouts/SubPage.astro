@@ -6,11 +6,12 @@ import Base from "./Base.astro";
 interface Props {
   title: string;
   description: string;
+  path?: string | null;
 }
-const { title, description } = Astro.props;
+const { title, description, path } = Astro.props;
 ---
 
-<Base title={`${title} · Huabing Li`} description={description}>
+<Base title={`${title} · Huabing Li`} description={description} path={path}>
   <div class="sheet">
     <Top />
     <slot />
@@ -29,7 +30,7 @@ const { title, description } = Astro.props;
     padding: calc(6 * var(--u)) var(--inset) calc(8 * var(--u));
   }
 
-  @media (max-aspect-ratio: 5/4), (max-width: 760px) {
+  @media (aspect-ratio <= 5/4), (width <= 760px) {
     .sheet > :global(main) { padding: 48px var(--gutter) 56px; }
   }
 </style>

@@ -4,12 +4,13 @@ import SubPage from "../layouts/SubPage.astro";
 interface Props {
   title: { en: string; de: string };
   description: string;
+  path: string;
 }
-const { title, description } = Astro.props;
+const { title, description, path } = Astro.props;
 ---
 
-<SubPage title={`${title.en} / ${title.de}`} description={description}>
-  <main class="legal">
+<SubPage title={`${title.en} / ${title.de}`} description={description} path={path}>
+  <main>
     <h1 class="headline">{title.en} / <span lang="de">{title.de}</span></h1>
     <div class="versions">
       <div lang="en">
@@ -33,14 +34,14 @@ const { title, description } = Astro.props;
     font-size: var(--row);
   }
   .versions > div { hyphens: auto; }
-  .legal :global(p), .legal :global(address) {
+  .versions :global(p), .versions :global(address) {
     font-style: normal;
     line-height: 1.5;
   }
-  .legal :global(* + p), .legal :global(* + address) { margin-top: 0.7em; }
-  .versions .updated { margin-top: 1.4em; font-size: var(--small); color: var(--pencil); }
+  .versions :global(* + p), .versions :global(* + address) { margin-top: 0.7em; }
+  .versions .updated { margin-top: 1.4em; color: var(--pencil); }
 
-  @media (max-aspect-ratio: 5/4), (max-width: 760px) {
+  @media (aspect-ratio <= 5/4), (width <= 760px) {
     .versions { grid-template-columns: minmax(0, 1fr); row-gap: 40px; margin-top: 32px; }
   }
 </style>

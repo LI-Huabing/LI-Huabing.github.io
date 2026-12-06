@@ -27,6 +27,8 @@ const { title, description, path = Astro.url.pathname } = Astro.props;
     {path && <meta property="og:url" content={new URL(path, Astro.site)} />}
     <meta property="og:image" content={new URL("/og.jpg", Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {[serif, serifItalic, sans].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
   </head>
   <body>

@@ -29,6 +29,7 @@ import Top from "./Top.astro";
       <li><a href="https://github.com/LI-Huabing">GitHub</a></li>
       <li><a href="https://www.linkedin.com/in/huabingli">LinkedIn</a></li>
       <li><a href="https://orcid.org/0000-0003-4875-3258">ORCID</a></li>
+      <li><a class="lawxecon wordmark" href="https://lawxecon.com"><span class="law">law</span><span class="x">x</span><span class="econ">econ</span><span class="tld">.com</span></a></li>
     </ul>
   </div>
 </section>
@@ -79,7 +80,23 @@ import Top from "./Top.astro";
   }
   .say > span { display: block; text-wrap: balance; }
 
-  .links { margin-top: calc(4 * var(--u)); }
+  .links { margin-top: calc(4 * var(--u)); align-items: baseline; }
+
+  /* lawxecon.com wordmark, as on lawxecon.com (assets/site.css).
+     Garamond italic runs small beside Source Sans, so 1.15em evens the x-heights;
+     the underline is scaled back so it matches the sibling links. */
+  .lawxecon {
+    font-family: var(--serif);
+    font-size: 1.15em;
+    letter-spacing: 0;
+    text-decoration-thickness: max(1px, calc(0.06em / 1.15));
+    text-underline-offset: calc(0.22em / 1.15);
+  }
+  .lawxecon .law { color: #a65b42; }
+  .lawxecon .x { font-family: var(--sans); font-style: normal; font-size: 0.85em; line-height: 0; color: #274862; }
+  .lawxecon .x::before, .lawxecon .x::after { content: "\200A" / ""; }
+  .lawxecon .econ { color: #4f8a86; }
+  .lawxecon .tld { color: var(--pencil); }
 
   @media (aspect-ratio <= 5/4), (width <= 760px) {
     .hero {
